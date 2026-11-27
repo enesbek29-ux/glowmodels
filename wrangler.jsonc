@@ -8,5 +8,7 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Cloudflare panelinden eklenen değişkenler her yayında korunur
+  "keep_vars": true
 }
