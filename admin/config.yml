@@ -1,0 +1,122 @@
+# GLOW MODELS — YÖNETİM PANELİ AYARLARI (Sveltia CMS)
+# Panel: https://<alan-adınız>/admin
+
+backend:
+  name: github
+  repo: enesbek29-ux/glowmodels
+  branch: main
+  auth_endpoint: api/auth                  # functions/api/auth.js
+  commit_messages:
+    create: "Panel: {{collection}} eklendi — {{slug}}"
+    update: "Panel: {{collection}} güncellendi — {{slug}}"
+    delete: "Panel: {{collection}} silindi — {{slug}}"
+    uploadMedia: "Panel: dosya yüklendi — {{path}}"
+    deleteMedia: "Panel: dosya silindi — {{path}}"
+
+app_title: Glow Models — Yönetim
+
+media_folder: /images/models
+public_folder: /images/models
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 26214400          # 25 MB (Cloudflare Pages sınırı)
+      filename_template: "{{fields.name}}-{{uuid_short}}"
+      transformations:
+        raster_image:                  # yüklenen fotoğraflar otomatik küçültülür ve sıkıştırılır
+          format: webp
+          quality: 85
+          width: 1600
+          height: 2400
+
+collections:
+  - name: models
+    label: Modeller
+    label_singular: Model
+    description: "Sıra = sitedeki sıra. Sürükleyerek sıralayabilirsiniz."
+    file: data/models.json
+    format: json
+    identifier_field: name
+    summary: "{{name}} · {{category}}{{onStay | ternary(' · On Stay', '')}}{{hidden | ternary(' · GİZLİ', '')}}"
+    fields:
+      - { name: name, label: "Ad", widget: string }
+      - name: category
+        label: Kategori
+        widget: select
+        default: women
+        options:
+          - { label: "Kadın (Women)", value: women }
+          - { label: "Erkek (Men)", value: men }
+          - { label: "Development", value: development }
+      - { name: onStay, label: "Şu anda şehirde (On Stay sayfasında da görünsün)", widget: boolean, default: false, required: false }
+      - { name: hidden, label: "Sitede gizle", hint: "Açıkken model sitede görünmez (ör. hazırlık aşamasında).", widget: boolean, default: false, required: false }
+      - name: photos
+        label: Portfolyo fotoğrafları
+        hint: "İlk fotoğraf listede kapak olur, fareyle üzerine gelince ikincisi görünür. Birden fazla fotoğrafı aynı anda seçebilir, sürükleyerek sıralayabilirsiniz."
+        widget: image
+        multiple: true
+        min: 1
+        choose_url: false
+      - { name: height, label: "Boy (cm)", widget: number, value_type: int, required: false }
+      - { name: bust, label: "Göğüs (cm) — kadın", widget: number, value_type: int, required: false }
+      - { name: chest, label: "Göğüs (cm) — erkek", hint: "Erkek modellerde Göğüs yerine bunu doldurun.", widget: number, value_type: int, required: false }
+      - { name: waist, label: "Bel (cm)", widget: number, value_type: int, required: false }
+      - { name: hips, label: "Kalça (cm)", widget: number, value_type: int, required: false }
+      - { name: dress, label: "Beden", hint: "Örn. 36 veya S", widget: string, required: false }
+      - { name: cup, label: "Kupa", hint: "Örn. B", widget: string, required: false }
+      - { name: shoes, label: "Ayakkabı (EU)", widget: number, value_type: float, step: 0.5, required: false }
+      - name: hair
+        label: Saç
+        widget: select
+        required: false
+        options: ["Sarı", "Açık sarı", "Koyu sarı", "Kumral", "Kahverengi", "Koyu kahverengi", "Siyah", "Kızıl", "Gri"]
+      - name: eyes
+        label: Göz
+        widget: select
+        required: false
+        options: ["Mavi", "Yeşil", "Ela", "Kahve", "Koyu kahve", "Gri", "Siyah"]
+      - { name: instagram, label: "Instagram kullanıcı adı", hint: "@ olmadan. Boş bırakılırsa gösterilmez.", widget: string, required: false }
+      - name: polaroids
+        label: Polaroidler
+        widget: image
+        multiple: true
+        required: false
+        choose_url: false
+      - name: videos
+        label: Videolar
+        label_singular: Video
+        widget: list
+        required: false
+        summary: "{{file}}"
+        fields:
+          - { name: file, label: "Video (MP4, en fazla 25 MB)", widget: file, accept: "video/mp4,video/quicktime,video/webm", choose_url: false }
+          - { name: poster, label: "Kapak görseli (isteğe bağlı)", widget: image, required: false, choose_url: false }
+      - name: id
+        label: Sayfa adresi (isteğe bağlı)
+        hint: "Model sayfasının adresi: siteniz.com/#m-BURASI. Boş bırakırsanız addan otomatik oluşur. Küçük harf, rakam ve tire."
+        widget: string
+        required: false
+        pattern: ['^[a-z0-9-]*$', "Sadece küçük harf, rakam ve tire kullanın"]
+
+  - name: settings
+    label: Ajans bilgileri
+    files:
+      - name: settings
+        label: Ajans bilgileri ve Instagram
+        file: data/settings.json
+        format: json
+        fields:
+          - { name: agencyName, label: "Ajans adı", widget: string }
+          - { name: instagram, label: "Instagram kullanıcı adı (@ olmadan)", widget: string, required: false }
+          - { name: email, label: "E-posta", widget: string, required: false }
+          - { name: phone, label: "Telefon", widget: string, required: false }
+          - { name: whatsapp, label: "WhatsApp numarası", hint: "Ülke koduyla, boşluksuz. Örn. 905321234567", widget: string, required: false }
+          - { name: address, label: "Adres", hint: "Boş bırakılırsa gösterilmez.", widget: string, required: false }
+          - name: instagramPosts
+            label: Ana sayfadaki Instagram gönderileri
+            label_singular: Gönderi linki
+            hint: "Instagram'da gönderiyi açın → ... → Bağlantıyı kopyala. En yeni en üstte. En fazla 6 tane gösterilir."
+            widget: list
+            required: false
+            field: { name: url, label: "Gönderi linki", widget: string }

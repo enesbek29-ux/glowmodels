@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Glow Models — Yönetim Paneli</title>
+<link rel="icon" href="../images/favicon.png">
+</head>
+<body>
+<script>
+  // Panel ayarları admin/config.yml dosyasında. Giriş, sitenin kendi /api/auth adresinden yapılır
+  // (functions/api klasörü), bu yüzden alan adı değişse de burada bir şey değiştirmeye gerek yok.
+  window.CMS_MANUAL_INIT = true;
+</script>
+<script src="https://unpkg.com/@sveltia/cms@5/dist/sveltia-cms.js"></script>
+<script>
+  CMS.init({ config: { backend: { base_url: location.origin } } });
+</script>
+</body>
+</html>
