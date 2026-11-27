@@ -21,7 +21,7 @@ public_folder: /images/models
 media_libraries:
   default:
     config:
-      max_file_size: 26214400          # 25 MB (Cloudflare Pages sınırı)
+      max_file_size: 26214400          # 25 MB (Cloudflare sınırı)
       filename_template: "{{fields.name}}-{{uuid_short}}"
       transformations:
         raster_image:                  # yüklenen fotoğraflar otomatik küçültülür ve sıkıştırılır

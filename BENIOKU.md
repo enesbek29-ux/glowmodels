@@ -23,12 +23,12 @@ Videolar MP4 olmalı ve en fazla 25 MB olabilir.
 - `images/models/` — model fotoğraf ve videoları (panelden yüklenenler de buraya gelir)
 - `images/logo.png`, `images/favicon.png` — logo
 - `admin/` — yönetim paneli (Sveltia CMS) ve ayarları (`admin/config.yml`)
-- `functions/api/` — panel girişi için GitHub bağlantısı (Cloudflare Pages Function)
+- `worker.js`, `wrangler.jsonc` — Cloudflare Worker: siteyi yayınlar ve panel girişini (GitHub) yönetir
 - `css/style.css`, `js/app.js` — tasarım ve çalışma kodu
 
 ## Yayın düzeni
-Site GitHub deposunda durur, Cloudflare Pages her değişiklikte otomatik yayınlar (derleme komutu yok).
-Panel girişi için Cloudflare Pages ayarlarında iki gizli değişken gerekir: `GITHUB_CLIENT_ID` ve `GITHUB_CLIENT_SECRET`
+Site GitHub deposunda durur, Cloudflare Workers her değişiklikte otomatik yayınlar (`npx wrangler deploy`).
+Panel girişi için Cloudflare Worker ayarlarında (Settings > Variables and Secrets) iki gizli değişken gerekir: `GITHUB_CLIENT_ID` ve `GITHUB_CLIENT_SECRET`
 (GitHub > Settings > Developer settings > OAuth Apps; geri dönüş adresi: `https://<alan-adı>/api/callback`).
 Alan adı değişirse OAuth uygulamasındaki iki adresi yeni alan adıyla güncelleyin.
 

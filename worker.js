@@ -1,14 +1,19 @@
-// YÖNETİM PANELİ GİRİŞİ (GitHub OAuth) — Cloudflare Pages Function
+// GLOW MODELS — Cloudflare Worker
+// Siteyi (statik dosyalar) yayınlar ve yönetim paneli girişini (GitHub OAuth) yönetir:
 //   /api/auth      → kullanıcıyı GitHub giriş sayfasına yönlendirir
 //   /api/callback  → GitHub'dan dönen kodu erişim anahtarına çevirip /admin paneline iletir
-// Cloudflare Pages > Settings > Variables and Secrets: GITHUB_CLIENT_ID ve GITHUB_CLIENT_SECRET
+// Cloudflare > Workers & Pages > glowmodels > Settings > Variables and Secrets:
+//   GITHUB_CLIENT_ID ve GITHUB_CLIENT_SECRET (GitHub OAuth App)
 
-export async function onRequestGet(context) {
-  const { pathname } = new URL(context.request.url);
-  if (pathname === '/api/auth') return handleAuth(context);
-  if (pathname === '/api/callback') return handleCallback(context);
-  return new Response('Not found', { status: 404 });
-}
+export default {
+  async fetch(request, env) {
+    const { pathname } = new URL(request.url);
+    if (request.method === 'GET' && pathname === '/api/auth') return handleAuth({ request, env });
+    if (request.method === 'GET' && pathname === '/api/callback') return handleCallback({ request, env });
+    if (pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
+    return env.ASSETS.fetch(request);
+  },
+};
 
 async function handleAuth({ request, env }) {
   const url = new URL(request.url);
