@@ -30,7 +30,7 @@ const T = {
       <h2>Ne yapıyoruz</h2><ul><li>Moda çekimleri, defileler ve kampanyalar için model temini</li><li>Reklam, katalog ve e-ticaret prodüksiyonları</li><li>Yeni yüzlerin keşfi ve kariyer gelişimi</li></ul>
       <h2>Yaklaşımımız</h2><p>Her modelimizle birebir çalışır, kariyerini uzun vadeli planlarız. Müşterilerimize hızlı, şeffaf ve profesyonel bir süreç sunarız.</p>`,
     'contact.title':'İletişim', 'contact.intro':'Rezervasyon, iş birliği ve model başvuruları için bize ulaşın.',
-    email:'E-posta', phone:'Telefon', address:'Adres', whatsapp:'WhatsApp ile yazın'
+    email:'E-posta', phone:'Telefon', address:'Adres', whatsapp:'WhatsApp ile yazın', bookers:'Booker’larımız'
   },
   en: {
     'nav.mainboard':'Mainboard','nav.women':'Women','nav.men':'Men','nav.dev':'Development','nav.stay':'On Stay','nav.about':'About','nav.contact':'Contact',
@@ -44,7 +44,7 @@ const T = {
       <h2>What we do</h2><ul><li>Models for editorials, runway and campaigns</li><li>Advertising, catalogue and e-commerce productions</li><li>Scouting and developing new faces</li></ul>
       <h2>Our approach</h2><p>We work one-to-one with every model and plan careers for the long term. Clients get a fast, transparent and professional process.</p>`,
     'contact.title':'Contact', 'contact.intro':'Get in touch for bookings, collaborations and model applications.',
-    email:'Email', phone:'Phone', address:'Address', whatsapp:'Message on WhatsApp'
+    email:'Email', phone:'Phone', address:'Address', whatsapp:'Message on WhatsApp', bookers:'Our bookers'
   }
 };
 // hair/eye colour translations for EN
@@ -153,6 +153,19 @@ function textPage(title, body, extra = '') {
   return `<section class="band"><div class="head"><h1>${esc(t(title))}</h1></div><div class="prose">${t(body)}${extra}</div></section>`;
 }
 
+function bookersBlock() {
+  const list = (Array.isArray(S.bookers) ? S.bookers : []).filter(b => b && (b.name || b.phone || b.email || b.whatsapp));
+  if (!list.length) return '';
+  const card = b => {
+    const wa = String(b.whatsapp || '').replace(/\D/g, '');
+    return `<div>${b.section ? `<p class="sec" lang="en">${esc(b.section)}</p>` : ''}${b.name ? `<h2 lang="en">${esc(b.name)}</h2>` : ''}${b.title ? `<p class="role">${esc(b.title)}</p>` : ''}
+      ${b.phone ? `<a href="tel:${esc(String(b.phone).replace(/\s/g, ''))}">${esc(b.phone)}</a>` : ''}
+      ${b.email ? `<a href="mailto:${esc(b.email)}">${esc(b.email)}</a>` : ''}
+      ${wa ? `<a class="wa" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</div>`;
+  };
+  return `${list.some(b => b.section) ? '' : `<h2 class="bk-title">${esc(t('bookers'))}</h2>`}<div class="contact bookers">${list.map(card).join('')}</div>`;
+}
+
 function contactPage() {
   const wa = S.whatsapp ? `<a class="btn" href="https://wa.me/${encodeURIComponent(S.whatsapp)}" target="_blank" rel="noopener">${esc(t('whatsapp'))}</a>` : '';
   return `<section class="band"><div class="head"><h1>${esc(t('contact.title'))}</h1><p>${esc(t('contact.intro'))}</p></div>
@@ -161,6 +174,7 @@ function contactPage() {
       <div><h2>${esc(t('phone'))}</h2><a href="tel:${esc(String(S.phone).replace(/\s/g, ''))}">${esc(S.phone)}</a></div>
       <div><h2>Instagram</h2><a href="${igUrl(S.instagram)}" target="_blank" rel="noopener">@${esc(S.instagram)}</a></div>
     </div>
+    ${bookersBlock()}
     <div class="prose" style="text-align:center;margin-top:24px">${S.address ? `<h2 style="font-size:13px;letter-spacing:.24em;color:var(--mute);font-weight:400">${esc(t('address'))}</h2><p>${esc(S.address)}</p>` : ''}${wa}</div></section>`;
 }
 

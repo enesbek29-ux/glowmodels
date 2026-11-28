@@ -112,6 +112,20 @@ collections:
           - { name: email, label: "E-posta", widget: string, required: false }
           - { name: phone, label: "Telefon", widget: string, required: false }
           - { name: whatsapp, label: "WhatsApp numarası", hint: "Ülke koduyla, boşluksuz. Örn. 905321234567", widget: string, required: false }
+          - name: bookers
+            label: Booker'lar (İletişim sayfasında gösterilir)
+            label_singular: Booker
+            hint: "İstediğiniz kadar booker ekleyebilirsiniz. Boş bırakılan alanlar gösterilmez."
+            widget: list
+            required: false
+            summary: "{{section}} · {{name}} · {{phone}}"
+            fields:
+              - { name: section, label: "Başlık (isteğe bağlı)", hint: "Kartın üstünde görünür. Örn. For booking, Agency & Account", widget: string, required: false }
+              - { name: name, label: "Ad Soyad", widget: string }
+              - { name: title, label: "Unvan (isteğe bağlı)", hint: "Örn. Booker, Head Booker", widget: string, required: false }
+              - { name: phone, label: "Telefon", hint: "Örn. +90 532 123 45 67", widget: string, required: false }
+              - { name: whatsapp, label: "WhatsApp numarası", hint: "Ülke koduyla, boşluksuz. Örn. 905321234567", widget: string, required: false }
+              - { name: email, label: "E-posta", widget: string, required: false }
           - { name: address, label: "Adres", hint: "Boş bırakılırsa gösterilmez.", widget: string, required: false }
           - name: instagramPosts
             label: Ana sayfadaki Instagram gönderileri

@@ -5,6 +5,24 @@
   "phone": "+90 532 667 56 89",
   "whatsapp": "905326675689",
   "address": "",
+  "bookers": [
+    {
+      "section": "For booking",
+      "name": "Anastasiia M.",
+      "title": "Senior Booker",
+      "phone": "+90 546 202 08 73",
+      "whatsapp": "905462020873",
+      "email": "lettheglowagency@gmail.com"
+    },
+    {
+      "section": "Agency & Account",
+      "name": "Furkan S.",
+      "title": "Booker",
+      "phone": "+90 532 667 56 89",
+      "whatsapp": "905326675689",
+      "email": "lettheglowagency@gmail.com"
+    }
+  ],
   "instagramPosts": [
     "https://www.instagram.com/reel/Df8-t7lIN4q/",
     "https://www.instagram.com/p/Df7sN6KiAp6/",
