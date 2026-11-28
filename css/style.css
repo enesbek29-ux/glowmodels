@@ -80,6 +80,7 @@ main{min-height:70vh}
 .mlinks a:hover,.mlinks button:hover{color:var(--ink)}
 .mlinks .mi{text-transform:none;letter-spacing:.06em}.mlinks svg{width:15px;height:15px}
 .mlinks .dot{color:#bbb}
+.mlinks .dl[disabled]{color:var(--ink);cursor:progress}
 .pgrid{columns:3;column-gap:14px}
 .pgrid.few{columns:auto;display:flex;justify-content:center;gap:14px}.pgrid.few .pf{width:min(100%,460px);margin:0}
 .pf{display:block;width:100%;padding:0;margin:0 0 14px;break-inside:avoid;cursor:zoom-in;background:var(--card)}

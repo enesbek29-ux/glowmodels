@@ -23,7 +23,7 @@ const T = {
     top:'↑ Yukarı', latest:'Instagram’dan son paylaşımlar', viewPost:'Gönderiyi aç', followBtn:'Instagram’da takip et', follow:'Bizi Instagram’da takip edin', empty:'Bu kategoride henüz model yok.',
     sample:'Görseller ve model bilgileri örnektir.',
     height:'Boy', bust:'Göğüs', chest:'Göğüs', waist:'Bel', hips:'Kalça', shoes:'Ayakkabı', hair:'Saç', eyes:'Göz',
-    back:'← Tüm modeller', prev:'Önceki', next:'Sonraki', book:'Bu modeli rezerve edin', portfolio:'Portfolyo', polaroids:'Polaroidler', videos:'Videolar', dress:'Beden', cup:'Kupa', measurements:'Ölçüler', close:'Kapat', inTown:'Şu anda şehirde',
+    back:'← Tüm modeller', prev:'Önceki', next:'Sonraki', book:'Bu modeli rezerve edin', portfolio:'Portfolyo', polaroids:'Polaroidler', videos:'Videolar', dress:'Beden', cup:'Kupa', measurements:'Ölçüler', close:'Kapat', inTown:'Şu anda şehirde', dlAll:'Tüm fotoğrafları indir', dlPrep:'Hazırlanıyor', dlFail:'İndirilemedi, tekrar deneyin',
     'intro.women':'Kadın modellerimiz', 'intro.men':'Erkek modellerimiz', 'intro.dev':'Gelişim sürecindeki yeni modellerimiz', 'intro.stay':'Şu anda şehirde olan ve rezervasyona açık modellerimiz',
     'about.title':'Hakkımızda',
     'about.body':`<p>Glow Models Management, İstanbul merkezli bir model ajansıdır. Moda, reklam, katalog ve dijital projeler için kadın ve erkek modelleri temsil eder; markalarla doğru yüzleri bir araya getirir.</p>
@@ -37,7 +37,7 @@ const T = {
     top:'↑ Back to top', latest:'Latest on Instagram', viewPost:'View post', followBtn:'Follow on Instagram', follow:'Follow us on Instagram', empty:'No models in this category yet.',
     sample:'Images and model details are samples.',
     height:'Height', bust:'Bust', chest:'Chest', waist:'Waist', hips:'Hips', shoes:'Shoes', hair:'Hair', eyes:'Eyes',
-    back:'← All models', prev:'Previous', next:'Next', book:'Book this model', portfolio:'Portfolio', polaroids:'Polaroids', videos:'Videos', dress:'Dress', cup:'Cup', measurements:'Measurements', close:'Close', inTown:'In town now',
+    back:'← All models', prev:'Previous', next:'Next', book:'Book this model', portfolio:'Portfolio', polaroids:'Polaroids', videos:'Videos', dress:'Dress', cup:'Cup', measurements:'Measurements', close:'Close', inTown:'In town now', dlAll:'Download all photos', dlPrep:'Preparing', dlFail:'Download failed, try again',
     'intro.women':'Our women', 'intro.men':'Our men', 'intro.dev':'Our models in development', 'intro.stay':'Models currently in town and available to book',
     'about.title':'About',
     'about.body':`<p>Glow Models Management is a model agency based in Istanbul. We represent women and men for fashion, advertising, catalogue and digital work, matching brands with the right faces.</p>
@@ -109,7 +109,8 @@ function modelPage(m) {
     nQ ? `<button type="button" role="tab" aria-selected="false" data-tab="q">${esc(t('polaroids'))}</button>` : '',
     nV ? `<button type="button" role="tab" aria-selected="false" data-tab="v">${esc(t('videos'))}</button>` : '',
     handle ? `<a href="${igUrl(handle)}" target="_blank" rel="noopener" class="mi">${ig}@${esc(handle)}</a>` : '',
-    `<a href="${esc(mail)}">${esc(t('book'))}</a>`
+    `<a href="${esc(mail)}">${esc(t('book'))}</a>`,
+    `<button type="button" class="dl" data-dl="${esc(m.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>${esc(t('dlAll'))}</span></button>`
   ].filter(Boolean).join('<span class="dot" aria-hidden="true">·</span>');
   const peers = M.filter(x => x.category === m.category);
   const i = peers.indexOf(m);
@@ -213,9 +214,59 @@ view.addEventListener('click', e => {
     view.querySelectorAll('video').forEach(v => v.pause());
     return;
   }
+  const dl = e.target.closest('[data-dl]');
+  if (dl) { downloadAll(dl); return; }
   const im = e.target.closest('[data-lb]');
   if (im) openLb(im.dataset.lb, Number(im.dataset.i));
 });
+
+// "Download all photos": builds a ZIP (no compression — JPEG/WebP are already compressed) in the browser.
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function makeZip(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name), crc = crc32(f.data), size = f.data.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, 0, true); h.setUint16(12, 0x21, true); h.setUint32(14, crc, true); h.setUint32(18, size, true); h.setUint32(22, size, true);
+    h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+    parts.push(h, name, f.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+    c.setUint16(12, 0, true); c.setUint16(14, 0x21, true); c.setUint32(16, crc, true); c.setUint32(20, size, true); c.setUint32(24, size, true);
+    c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    central.push(c, name);
+    off += 30 + name.length + size;
+  }
+  const cSize = central.reduce((a, x) => a + x.byteLength, 0);
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cSize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, e], { type: 'application/zip' });
+}
+async function downloadAll(btn) {
+  const m = M.find(x => x.id === btn.dataset.dl); if (!m || btn.disabled) return;
+  const label = btn.querySelector('span'), pad = (i, n) => String(i + 1).padStart(String(n).length < 2 ? 2 : String(n).length, '0');
+  const ext = p => (String(p).match(/\.(\w{2,5})(?:[?#]|$)/) || [, 'jpg'])[1].toLowerCase();
+  const jobs = [
+    ...m.photos.map((p, i) => ({ url: src(p), name: `${pad(i, m.photos.length)}.${ext(p)}` })),
+    ...m.polaroids.map((p, i) => ({ url: src(p), name: `polaroids/${pad(i, m.polaroids.length)}.${ext(p)}` }))
+  ];
+  btn.disabled = true; let done = 0;
+  try {
+    const files = new Array(jobs.length); let next = 0;
+    const worker = async () => { while (next < jobs.length) { const j = next++; const r = await fetch(jobs[j].url); if (!r.ok) throw new Error(r.status); files[j] = { name: jobs[j].name, data: new Uint8Array(await r.arrayBuffer()) }; label.textContent = `${t('dlPrep')} ${++done}/${jobs.length}`; } };
+    await Promise.all(Array.from({ length: Math.min(6, jobs.length) }, worker));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(makeZip(files));
+    a.download = `${m.name.replace(/[\\/:*?"<>|]+/g, '').trim() || m.id} - Glow Models.zip`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    label.textContent = t('dlAll');
+  } catch (err) {
+    label.textContent = t('dlFail');
+  } finally { btn.disabled = false; }
+}
 
 // lightbox
 const lb = document.createElement('div');
