@@ -961,7 +961,7 @@
   {
     "name": "EAB 177",
     "category": "women",
-    "onStay": false,
+    "onStay": true,
     "hidden": false,
     "photos": [
       "/images/models/eab-2c8777698725.webp"
