@@ -961,7 +961,7 @@
   {
     "name": "EAB",
     "category": "men",
-    "onStay": true,
+    "onStay": false,
     "hidden": false,
     "photos": [
       "/images/models/eab-2c8777698725.webp"
