@@ -141,6 +141,39 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
 footer a:hover{color:var(--ink)}
 .totop{min-height:44px}
 
+/* intro — full-screen cover shown first on the home page; the site starts below it */
+.intro{display:none;position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#111;color:#fff}
+body.home .intro{display:block}
+.intro-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;animation:introIn 1.6s ease both}
+.intro::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(0,0,0,.42) 0%,rgba(0,0,0,.08) 22%,rgba(0,0,0,0) 50%,rgba(0,0,0,.18) 78%,rgba(0,0,0,.5) 100%),linear-gradient(to right,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 40%)}
+.intro>*:not(.intro-bg){position:relative;z-index:2}
+.intro-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:clamp(16px,2.4vw,34px) max(2.2vw,16px) 0}
+.intro .lang button{color:rgba(255,255,255,.6)}.intro .lang button[aria-pressed=true]{color:#fff}
+.intro-logo img{width:clamp(130px,13vw,200px);height:auto;filter:brightness(0) invert(1);margin-top:4px}
+.intro-nav{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+.intro-nav a{padding:5px 0;opacity:.92}.intro-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.intro-nav svg{width:19px;height:19px;margin-top:4px}
+.intro-cats{position:absolute!important;left:max(2.2vw,16px);top:50%;transform:translateY(-38%);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(2px,.6vw,10px)}
+.intro-cats a{font-size:clamp(26px,2.5vw,40px);line-height:1.12;font-weight:300;letter-spacing:.01em;text-transform:uppercase;text-shadow:0 1px 18px rgba(0,0,0,.35);transition:opacity .3s,transform .3s}
+.intro-cats:hover a{opacity:.55}.intro-cats a:hover{opacity:1;transform:translateX(6px)}
+.intro-down{position:absolute!important;left:50%;bottom:clamp(18px,3.4vh,40px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;font-size:12px;letter-spacing:.26em;text-transform:uppercase;padding:8px 12px}
+.intro-down i{display:block;width:1px;height:40px;background:#fff;transform-origin:top;animation:introLine 2.2s ease-in-out infinite}
+.intro :focus-visible{outline-color:#fff}
+@keyframes introIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@keyframes introLine{0%{transform:scaleY(0)}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:760px){
+  .intro-top{grid-template-columns:auto 1fr;row-gap:6px}
+  .intro .lang{grid-row:2;grid-column:1}
+  .intro-logo{grid-column:1/-1;justify-self:center}
+  .intro-nav{grid-row:2;grid-column:2;flex-direction:row;align-items:center;gap:16px;font-size:12px}
+  .intro-nav svg{margin-top:0}
+  .intro-cats{top:auto;bottom:124px;transform:none}
+  .intro-top{padding-top:22px}
+  .intro-bg{object-position:50% 40%}
+}
+@media(prefers-reduced-motion:reduce){.intro-bg,.intro-down i{animation:none}}
+
 @media(max-width:1000px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1000px){.igs{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrid{columns:2}}
 @media(max-width:760px){

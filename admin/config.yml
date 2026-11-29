@@ -108,6 +108,14 @@ collections:
         format: json
         fields:
           - { name: agencyName, label: "Ajans adı", widget: string }
+          - name: heroImage
+            label: Açılış görseli (ana sayfanın ilk ekranı)
+            hint: "Site açılınca tam ekran görünen fotoğraf. Yatay ve en az 2000 px genişlikte bir fotoğraf en iyi sonucu verir."
+            widget: image
+            required: false
+            choose_url: false
+            media_folder: /images
+            public_folder: /images
           - { name: instagram, label: "Instagram kullanıcı adı (@ olmadan)", widget: string, required: false }
           - { name: email, label: "E-posta", widget: string, required: false }
           - { name: phone, label: "Telefon", widget: string, required: false }

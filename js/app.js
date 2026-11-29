@@ -30,7 +30,7 @@ const T = {
       <h2>Ne yapıyoruz</h2><ul><li>Moda çekimleri, defileler ve kampanyalar için model temini</li><li>Reklam, katalog ve e-ticaret prodüksiyonları</li><li>Yeni yüzlerin keşfi ve kariyer gelişimi</li></ul>
       <h2>Yaklaşımımız</h2><p>Her modelimizle birebir çalışır, kariyerini uzun vadeli planlarız. Müşterilerimize hızlı, şeffaf ve profesyonel bir süreç sunarız.</p>`,
     'contact.title':'İletişim', 'contact.intro':'Rezervasyon, iş birliği ve model başvuruları için bize ulaşın.',
-    email:'E-posta', phone:'Telefon', address:'Adres', whatsapp:'WhatsApp ile yazın', bookers:'Booker’larımız'
+    email:'E-posta', phone:'Telefon', address:'Adres', whatsapp:'WhatsApp ile yazın', bookers:'Booker’larımız', 'intro.apply':'Model ol', 'intro.scroll':'Keşfet'
   },
   en: {
     'nav.mainboard':'Mainboard','nav.women':'Women','nav.men':'Men','nav.dev':'Development','nav.stay':'On Stay','nav.about':'About','nav.contact':'Contact',
@@ -44,7 +44,7 @@ const T = {
       <h2>What we do</h2><ul><li>Models for editorials, runway and campaigns</li><li>Advertising, catalogue and e-commerce productions</li><li>Scouting and developing new faces</li></ul>
       <h2>Our approach</h2><p>We work one-to-one with every model and plan careers for the long term. Clients get a fast, transparent and professional process.</p>`,
     'contact.title':'Contact', 'contact.intro':'Get in touch for bookings, collaborations and model applications.',
-    email:'Email', phone:'Phone', address:'Address', whatsapp:'Message on WhatsApp', bookers:'Our bookers'
+    email:'Email', phone:'Phone', address:'Address', whatsapp:'Message on WhatsApp', bookers:'Our bookers', 'intro.apply':'Become a model', 'intro.scroll':'Discover'
   }
 };
 // hair/eye colour translations for EN
@@ -180,7 +180,9 @@ function contactPage() {
 }
 
 function render() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  const raw = decodeURIComponent(location.hash.slice(1));
+  const h = raw === 'mainboard' ? '' : raw;
+  document.body.classList.toggle('home', !raw);
   let html, route = h || 'mainboard';
   if (!h) html = board(null) + igSection();
   else if (CATS[h]) html = board(h);
@@ -283,7 +285,16 @@ document.addEventListener('keydown', e => {
   if (lb.hidden) return;
   if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowRight') stepLb(1); else if (e.key === 'ArrowLeft') stepLb(-1);
 });
-window.addEventListener('hashchange', () => { closeLb(); render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => {
+  closeLb(); render();
+  // "Mainboard" from the intro: jump straight past the cover to the board
+  if (location.hash === '#mainboard') document.querySelector('.top').scrollIntoView(); else window.scrollTo(0, 0);
+});
+// intro (cover): background is editable from the panel (Ajans bilgileri → Açılış görseli)
+if (S.heroImage) document.getElementById('introBg').src = src(S.heroImage);
+document.getElementById('introIg').href = igUrl(S.instagram);
+document.getElementById('introApply').href = 'mailto:' + (S.email || '') + '?subject=' + encodeURIComponent('Model application');
+document.querySelector('.intro-down').addEventListener('click', () => document.querySelector('.top').scrollIntoView({ behavior: 'smooth' }));
 
 document.getElementById('igTop').href = igUrl(S.instagram);
 document.getElementById('igFoot').href = igUrl(S.instagram);

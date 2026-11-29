@@ -10,9 +10,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261128b">
+<link rel="preload" as="image" href="images/hero.jpg">
+<link rel="stylesheet" href="css/style.css?v=20261129a">
 </head>
-<body>
+<body class="home">
+<section class="intro" id="intro" aria-label="Glow Models Management">
+  <img class="intro-bg" id="introBg" src="images/hero.jpg" alt="" fetchpriority="high">
+  <div class="intro-top">
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+    </div>
+    <a class="intro-logo" href="#" aria-label="Glow Models Management"><img src="images/logo.png" alt="Glow Models Management"></a>
+    <nav class="intro-nav" aria-label="Glow">
+      <a id="introApply" href="#" data-t="intro.apply">Become a model</a>
+      <a href="#contact" data-t="nav.contact">Contact</a>
+      <a id="introIg" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </nav>
+  </div>
+  <nav class="intro-cats" aria-label="Categories">
+    <a href="#mainboard" lang="en">Mainboard</a>
+    <a href="#women" data-t="nav.women">Women</a>
+    <a href="#men" data-t="nav.men">Men</a>
+    <a href="#development" lang="en">Development</a>
+    <a href="#on-stay" lang="en">On Stay</a>
+  </nav>
+  <button class="intro-down" type="button"><span data-t="intro.scroll">Discover</span><i></i></button>
+</section>
 <header class="top">
   <div class="bar">
     <div class="lang" role="group" aria-label="Dil / Language">
@@ -48,6 +72,6 @@
   </nav>
 </footer>
 
-<script src="js/app.js?v=20261128b"></script>
+<script src="js/app.js?v=20261129a"></script>
 </body>
 </html>
