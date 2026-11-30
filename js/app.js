@@ -48,7 +48,7 @@ const T = {
   }
 };
 // hair/eye colour translations for EN
-const VAL_EN = {'Koyu sarı':'Dark blonde','Kahverengi':'Brown','Siyah':'Black','Sarı':'Blonde','Kızıl':'Red','Ela':'Hazel','Kahve':'Brown','Yeşil':'Green','Mavi':'Blue','Gri':'Grey','Kumral':'Light brown','Açık sarı':'Light blonde','Koyu kahverengi':'Dark brown','Koyu kahve':'Dark brown'};
+const VAL_EN = {'Koyu sarı':'Dark blonde','Kahverengi':'Brown','Siyah':'Black','Sarı':'Blonde','Kızıl':'Red','Ela':'Hazel','Kahve':'Brown','Yeşil':'Green','Mavi':'Blue','Gri':'Grey','Kumral':'Light brown','Açık sarı':'Light blonde','Koyu kahverengi':'Dark brown','Koyu kahve':'Dark brown','Mavi-yeşil':'Blue-green','Yeşil-kahve':'Green-brown'};
 
 let lang = 'en';
 try { lang = localStorage.getItem('glow-lang') || 'en'; } catch (e) {}
