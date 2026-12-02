@@ -6,16 +6,15 @@
 <meta name="robots" content="noindex">
 <title>Glow Models — Yönetim Paneli</title>
 <link rel="icon" href="../images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
-<script>
-  // Panel ayarları admin/config.yml dosyasında. Giriş, sitenin kendi /api/auth adresinden yapılır
-  // (functions/api klasörü), bu yüzden alan adı değişse de burada bir şey değiştirmeye gerek yok.
-  window.CMS_MANUAL_INIT = true;
-</script>
-<script src="https://unpkg.com/@sveltia/cms@5/dist/sveltia-cms.js"></script>
-<script>
-  CMS.init({ config: { backend: { base_url: location.origin } } });
-</script>
+<div id="app"><p class="boot">Yükleniyor…</p></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="sortable.min.js"></script>
+<script src="admin.js"></script>
 </body>
 </html>

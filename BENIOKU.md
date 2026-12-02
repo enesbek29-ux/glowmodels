@@ -3,17 +3,26 @@
 Sade, hızlı bir statik site. Modeller ve ajans bilgileri **yönetim panelinden** (`siteniz.com/admin`) düzenlenir; dosyalara dokunmanız gerekmez.
 
 ## Yönetim paneli (siteniz.com/admin)
-1. `siteniz.com/admin` adresini açın → **GitHub ile giriş yap**.
-2. **Modeller** bölümünde:
-   - **Yeni** ile model ekleyin: ad, kategori, ölçüler, fotoğraflar.
-   - Fotoğrafları sürükleyip bırakabilir, birden fazlasını aynı anda seçebilirsiniz. Büyük fotoğraflar otomatik küçültülüp sıkıştırılır.
-   - İlk fotoğraf listede kapak olur, fareyle üzerine gelince ikincisi görünür. Fotoğrafların sırasını sürükleyerek değiştirebilirsiniz.
-   - **Sırala** ile modellerin sitedeki sırasını değiştirebilirsiniz.
-   - **Sitede gizle** açıksa model sitede görünmez (silmeden saklamak için).
-3. **Ajans bilgileri** bölümünde Instagram, e-posta, telefon, WhatsApp, adres ve Instagram gönderileri (Instagram sayfasında ilk 9, ana sayfada ilk 6) düzenlenir.
+1. `siteniz.com/admin` adresini açın, **kullanıcı adı ve şifre** ile giriş yapın (GitHub hesabı gerekmez).
+2. **Modeller** sekmesinde:
+   - **+ Yeni model** ile model ekleyin: ad, kategori, ölçüler, fotoğraflar, polaroidler, videolar.
+   - Fotoğrafları seçebilir veya sürükleyip bırakabilirsiniz, birden fazlası aynı anda eklenebilir. Fotoğraflar otomatik küçültülüp sıkıştırılır.
+   - İlk fotoğraf kapak olur. Fotoğrafların sırasını sürükleyerek değiştirebilirsiniz, × ile kaldırabilirsiniz.
+   - **Sırala** ile modellerin sitedeki sırasını sürükleyerek değiştirebilirsiniz.
+   - **Sitede gizle** açıksa model sitede görünmez (silmeden saklamak için). **Modeli sil** kalıcı olarak kaldırır.
+3. **Ajans bilgileri** sekmesinde Instagram, e-posta, telefon, WhatsApp, adres, açılış görseli, booker'lar ve Instagram gönderi linkleri (Instagram sayfasında ilk 9, ana sayfada ilk 6) düzenlenir.
 4. **Kaydet**'e basınca site 1–2 dakika içinde kendiliğinden güncellenir.
 
 Videolar MP4 olmalı ve en fazla 25 MB olabilir.
+
+### Panel kurulumu (bir kez)
+Cloudflare > Workers & Pages > glowmodels > Settings > Variables and Secrets bölümüne **Secret** olarak ekleyin:
+- `ADMIN_PASSWORD`: panel şifresi (en az 10 karakter, tahmin edilmesi zor bir şifre)
+- `ADMIN_USER`: (isteğe bağlı) kullanıcı adı, eklenmezse `admin`
+- `GITHUB_TOKEN`: GitHub > Settings > Developer settings > Personal access tokens > **Fine-grained tokens** > Generate new token.
+  Repository access: **Only select repositories** → bu depo. Permissions → **Contents: Read and write**. Süre dolunca yenisini oluşturup buraya yapıştırın.
+
+Şifreyi değiştirmek için `ADMIN_PASSWORD` değerini güncellemeniz yeterli; açık oturumlar kapanır.
 
 ## Klasörler (teknik)
 - `index.html` — sitenin tek sayfası (menü, logo, alt bilgi)
@@ -21,15 +30,13 @@ Videolar MP4 olmalı ve en fazla 25 MB olabilir.
 - `data/settings.json` — ajans bilgileri (panel burayı düzenler)
 - `images/models/` — model fotoğraf ve videoları (panelden yüklenenler de buraya gelir)
 - `images/logo.png`, `images/favicon.png` — logo
-- `admin/` — yönetim paneli (Sveltia CMS) ve ayarları (`admin/config.yml`)
-- `worker.js`, `wrangler.jsonc` — Cloudflare Worker: siteyi yayınlar ve panel girişini (GitHub) yönetir
+- `admin/` — yönetim paneli (`index.html`, `admin.js`, `admin.css`)
+- `worker.js`, `wrangler.jsonc` — Cloudflare Worker: siteyi yayınlar, panel girişini ve kaydetmeyi yönetir
 - `css/style.css`, `js/app.js` — tasarım ve çalışma kodu
 
 ## Yayın düzeni
 Site GitHub deposunda durur, Cloudflare Workers her değişiklikte otomatik yayınlar (`npx wrangler deploy`).
-Panel girişi için Cloudflare Worker ayarlarında (Settings > Variables and Secrets) iki gizli değişken gerekir: `GITHUB_CLIENT_ID` ve `GITHUB_CLIENT_SECRET`
-(GitHub > Settings > Developer settings > OAuth Apps; geri dönüş adresi: `https://<alan-adı>/api/callback`).
-Alan adı değişirse OAuth uygulamasındaki iki adresi yeni alan adıyla güncelleyin.
+Panelin çalışması için yukarıdaki "Panel kurulumu" adımındaki gizli değişkenler gerekir. Eski `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` değişkenleri ve GitHub OAuth uygulaması artık kullanılmıyor, silinebilir.
 
 Not: Site verileri `fetch` ile yüklendiği için `index.html` dosyasına bilgisayardan çift tıklayarak açıldığında modeller görünmez; sitede (veya yerel bir sunucuda) normal çalışır.
 
