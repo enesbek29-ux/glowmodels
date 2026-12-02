@@ -42,3 +42,9 @@ Not: Site verileri `fetch` ile yüklendiği için `index.html` dosyasına bilgis
 
 ## Sayfalar
 Mainboard (tüm modeller) · Kadın · Erkek · Instagram · Hakkımızda · İletişim · her model için ayrı sayfa (`#m-<id>`). Türkçe / İngilizce dil seçeneği vardır.
+
+## Google (arama motorları)
+- `siteniz.com/sitemap.xml` — site haritası. Ana sayfa ve gizli olmayan her model otomatik listelenir; panelden model eklenince kendiliğinden güncellenir.
+- `siteniz.com/m/<model-id>` — her modelin Google'da görünecek kendi adresi (ör. `/m/kinga-rajman`). Açılınca sitedeki model sayfasına geçer.
+- `robots.txt` — Google'a `/admin` ve `/api` bölümlerini taramamasını söyler.
+- Site haritası Google Search Console'a bir kez gönderilir (Dizine ekleme > Site haritaları > `sitemap.xml`).

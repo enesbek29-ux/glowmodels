@@ -19,7 +19,7 @@ const COOKIE = 'glow-admin';
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    if (!url.pathname.startsWith('/api/')) return seo(request, env, url);
     try {
       return await api(request, env, url);
     } catch (e) {
@@ -46,6 +46,113 @@ async function api(request, env, url) {
   if (p === '/api/upload' && m === 'POST') return upload(request, env);
   if (p === '/api/save' && m === 'POST') return save(request, env, user);
   return json({ error: 'Bulunamadı' }, 404);
+}
+
+// ---------- Google / arama motorları ----------
+// /sitemap.xml   site haritası: ana sayfa + gizli olmayan her model, models.json'dan her istekte üretilir
+// /m/<id>        her modelin Google'ın okuyabileceği kendi adresi (başlık, açıklama, paylaşım görseli)
+// /              ana sayfaya ajans bilgileri (yapılandırılmış veri) eklenir
+
+const SITE_NAME = 'Glow Models Management';
+
+async function seo(request, env, url) {
+  const p = url.pathname;
+  // www.glowmodelsmgmt.com ile glowmodelsmgmt.com aynı siteyi gösteriyor; Google tek adres görsün diye www'den yönlendir.
+  if (url.hostname.startsWith('www.')) {
+    url.hostname = url.hostname.slice(4);
+    return Response.redirect(url.href, 301);
+  }
+  if (p === '/sitemap.xml') return sitemap(env, url);
+  if (p === '/' || p === '/index.html') return page(request, env, url, null);
+  const m = p.match(/^\/m\/([a-z0-9-]+)\/?$/);
+  if (m) return page(request, env, url, m[1]);
+  return env.ASSETS.fetch(request);
+}
+
+async function assetJson(env, url, path) {
+  const res = await env.ASSETS.fetch(new Request(new URL(path, url.origin)));
+  return res.ok ? res.json().catch(() => null) : null;
+}
+
+async function visibleModels(env, url) {
+  const list = await assetJson(env, url, '/data/models.json');
+  return (Array.isArray(list) ? list : []).filter(m => m && m.name && m.id && !m.hidden);
+}
+
+const xmlEsc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+const abs = (url, path) => new URL(encodeURI(String(path || '').replace(/^\/*/, '/')), url.origin).href;
+
+async function sitemap(env, url) {
+  const models = await visibleModels(env, url);
+  const entry = (loc, img) => `  <url><loc>${xmlEsc(loc)}</loc>${img ? `<image:image><image:loc>${xmlEsc(img)}</image:loc></image:image>` : ''}</url>`;
+  const body = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    entry(`${url.origin}/`),
+    ...models.map(m => entry(`${url.origin}/m/${m.id}`, m.photos && m.photos[0] ? abs(url, m.photos[0]) : '')),
+    '</urlset>',
+  ].join('\n');
+  return new Response(body + '\n', { headers: { 'Content-Type': 'application/xml;charset=UTF-8', 'Cache-Control': 'public, max-age=3600' } });
+}
+
+function modelDescription(m) {
+  const cat = m.category === 'men' ? 'Male model' : 'Model';
+  const parts = [];
+  if (m.height) parts.push(`height ${m.height} cm`);
+  const meas = [m.bust || m.chest, m.waist, m.hips].filter(Boolean);
+  if (meas.length === 3) parts.push(`measurements ${meas.join('-')}`);
+  return `${m.name}. ${cat} represented by ${SITE_NAME}, Istanbul.${parts.length ? ' ' + parts.join(', ').replace(/^./, c => c.toUpperCase()) + '.' : ''} Portfolio, polaroids and booking.`;
+}
+
+async function page(request, env, url, id) {
+  const res = await env.ASSETS.fetch(new Request(new URL('/', url.origin))); // koşulsuz istek: 304 dönmesin
+  if (!res.ok || !(res.headers.get('Content-Type') || '').includes('text/html')) return res;
+  let html = await res.text();
+  const head = [];
+  let title = SITE_NAME, desc = null, image = null, canonical = `${url.origin}/`;
+
+  if (id) {
+    const m = (await visibleModels(env, url)).find(x => x.id === id);
+    if (!m) return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain;charset=UTF-8' } });
+    title = `${m.name} — ${SITE_NAME}`;
+    desc = modelDescription(m);
+    image = m.photos && m.photos[0] ? abs(url, m.photos[0]) : null;
+    canonical = `${url.origin}/m/${m.id}`;
+    head.push('<base href="/">');
+    html = html.replace(/<title>[^<]*<\/title>/, `<title>${xmlEsc(title)}</title>`)
+               .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${xmlEsc(desc)}">`);
+  } else {
+    const s = (await assetJson(env, url, '/data/settings.json')) || {};
+    image = abs(url, s.heroImage || 'images/hero.jpg');
+    const org = {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: s.agencyName || SITE_NAME,
+      url: `${url.origin}/`,
+      logo: abs(url, 'images/logo.png'),
+      ...(s.email ? { email: s.email } : {}),
+      ...(s.phone ? { telephone: s.phone } : {}),
+      ...(s.address ? { address: { '@type': 'PostalAddress', streetAddress: s.address, addressLocality: 'İstanbul', addressCountry: 'TR' } } : {}),
+      ...(s.instagram ? { sameAs: [`https://www.instagram.com/${String(s.instagram).replace(/^@/, '')}/`] } : {}),
+    };
+    head.push(`<script type="application/ld+json">${JSON.stringify(org).replace(/</g, '\\u003c')}</script>`);
+  }
+  if (!desc) desc = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || '';
+  else desc = xmlEsc(desc);
+
+  head.push(
+    `<link rel="canonical" href="${xmlEsc(canonical)}">`,
+    '<meta property="og:type" content="website">',
+    `<meta property="og:site_name" content="${SITE_NAME}">`,
+    `<meta property="og:title" content="${xmlEsc(title)}">`,
+    `<meta property="og:description" content="${desc}">`,
+    `<meta property="og:url" content="${xmlEsc(canonical)}">`,
+    ...(image ? [`<meta property="og:image" content="${xmlEsc(image)}">`, '<meta name="twitter:card" content="summary_large_image">'] : []),
+  );
+  html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + head.join('\n'));
+  const headers = new Headers(res.headers);
+  headers.delete('Content-Length'); headers.delete('ETag');
+  return new Response(html, { status: 200, headers });
 }
 
 // ---------- giriş ----------
