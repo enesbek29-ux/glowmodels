@@ -1,4 +1,6 @@
 (async () => {
+// Google'dan gelen model adresi (/m/<id>) sitedeki model sayfasına (#m-<id>) çevrilir.
+{ const pm = location.pathname.match(/^\/m\/([a-z0-9-]+)\/?$/); if (pm) history.replaceState(null, '', '/' + (location.hash || '#m-' + pm[1])); }
 // Site content lives in data/settings.json and data/models.json (edited from /admin).
 const getJSON = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
 const [S0, M0] = await Promise.all([getJSON('data/settings.json'), getJSON('data/models.json')]);
