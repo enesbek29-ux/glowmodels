@@ -9,9 +9,8 @@ Sade, hızlı bir statik site. Modeller ve ajans bilgileri **yönetim panelinden
    - Fotoğrafları sürükleyip bırakabilir, birden fazlasını aynı anda seçebilirsiniz. Büyük fotoğraflar otomatik küçültülüp sıkıştırılır.
    - İlk fotoğraf listede kapak olur, fareyle üzerine gelince ikincisi görünür. Fotoğrafların sırasını sürükleyerek değiştirebilirsiniz.
    - **Sırala** ile modellerin sitedeki sırasını değiştirebilirsiniz.
-   - **Instagram sayfasında da görünsün** açıksa model Instagram sayfasında da görünür.
    - **Sitede gizle** açıksa model sitede görünmez (silmeden saklamak için).
-3. **Ajans bilgileri** bölümünde Instagram, e-posta, telefon, WhatsApp, adres ve ana sayfadaki Instagram gönderileri düzenlenir.
+3. **Ajans bilgileri** bölümünde Instagram, e-posta, telefon, WhatsApp, adres ve Instagram gönderileri (Instagram sayfasında ilk 9, ana sayfada ilk 6) düzenlenir.
 4. **Kaydet**'e basınca site 1–2 dakika içinde kendiliğinden güncellenir.
 
 Videolar MP4 olmalı ve en fazla 25 MB olabilir.
