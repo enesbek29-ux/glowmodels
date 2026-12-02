@@ -57,6 +57,11 @@ const SITE_NAME = 'Glow Models Management';
 
 async function seo(request, env, url) {
   const p = url.pathname;
+  // www.glowmodelsmgmt.com ile glowmodelsmgmt.com aynı siteyi gösteriyor; Google tek adres görsün diye www'den yönlendir.
+  if (url.hostname.startsWith('www.')) {
+    url.hostname = url.hostname.slice(4);
+    return Response.redirect(url.href, 301);
+  }
   if (p === '/sitemap.xml') return sitemap(env, url);
   if (p === '/' || p === '/index.html') return page(request, env, url, null);
   const m = p.match(/^\/m\/([a-z0-9-]+)\/?$/);
