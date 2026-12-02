@@ -38,7 +38,7 @@ collections:
     file: data/models.json
     format: json
     identifier_field: name
-    summary: "{{name}} · {{category}}{{onStay | ternary(' · On Stay', '')}}{{hidden | ternary(' · GİZLİ', '')}}"
+    summary: "{{name}} · {{category}}{{hidden | ternary(' · GİZLİ', '')}}"
     fields:
       - { name: name, label: "Ad", widget: string }
       - name: category
@@ -48,8 +48,6 @@ collections:
         options:
           - { label: "Kadın (Women)", value: women }
           - { label: "Erkek (Men)", value: men }
-          - { label: "Development", value: development }
-      - { name: onStay, label: "Şu anda şehirde (On Stay sayfasında da görünsün)", widget: boolean, default: false, required: false }
       - { name: hidden, label: "Sitede gizle", hint: "Açıkken model sitede görünmez (ör. hazırlık aşamasında).", widget: boolean, default: false, required: false }
       - name: photos
         label: Portfolyo fotoğrafları
@@ -136,9 +134,9 @@ collections:
               - { name: email, label: "E-posta", widget: string, required: false }
           - { name: address, label: "Adres", hint: "Boş bırakılırsa gösterilmez.", widget: string, required: false }
           - name: instagramPosts
-            label: Ana sayfadaki Instagram gönderileri
+            label: Instagram gönderileri
             label_singular: Gönderi linki
-            hint: "Instagram'da gönderiyi açın → ... → Bağlantıyı kopyala. En yeni en üstte. En fazla 6 tane gösterilir."
+            hint: "Instagram'da gönderiyi açın → ... → Bağlantıyı kopyala. En yeni en üstte. Instagram sayfasında ilk 9, ana sayfada ilk 6 gösterilir."
             widget: list
             required: false
             field: { name: url, label: "Gönderi linki", widget: string }

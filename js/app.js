@@ -19,12 +19,12 @@ const igUrl = h => 'https://www.instagram.com/' + encodeURIComponent(String(h ||
 
 const T = {
   tr: {
-    'nav.mainboard':'Mainboard','nav.women':'Kadın','nav.men':'Erkek','nav.dev':'Development','nav.stay':'On Stay','nav.about':'Hakkımızda','nav.contact':'İletişim',
+    'nav.mainboard':'Mainboard','nav.women':'Kadın','nav.men':'Erkek','nav.insta':'Instagram','nav.about':'Hakkımızda','nav.contact':'İletişim',
     top:'↑ Yukarı', latest:'Instagram’dan son paylaşımlar', viewPost:'Gönderiyi aç', followBtn:'Instagram’da takip et', follow:'Bizi Instagram’da takip edin', empty:'Bu kategoride henüz model yok.',
     sample:'Görseller ve model bilgileri örnektir.',
     height:'Boy', bust:'Göğüs', chest:'Göğüs', waist:'Bel', hips:'Kalça', shoes:'Ayakkabı', hair:'Saç', eyes:'Göz',
-    back:'← Tüm modeller', prev:'Önceki', next:'Sonraki', book:'Bu modeli rezerve edin', portfolio:'Portfolyo', polaroids:'Polaroidler', videos:'Videolar', dress:'Beden', cup:'Kupa', measurements:'Ölçüler', close:'Kapat', inTown:'Şu anda şehirde', dlAll:'Tüm fotoğrafları indir', dlPrep:'Hazırlanıyor', dlFail:'İndirilemedi, tekrar deneyin',
-    'intro.women':'Kadın modellerimiz', 'intro.men':'Erkek modellerimiz', 'intro.dev':'Gelişim sürecindeki yeni modellerimiz', 'intro.stay':'Şu anda şehirde olan ve rezervasyona açık modellerimiz',
+    back:'← Tüm modeller', prev:'Önceki', next:'Sonraki', book:'Bu modeli rezerve edin', portfolio:'Portfolyo', polaroids:'Polaroidler', videos:'Videolar', dress:'Beden', cup:'Kupa', measurements:'Ölçüler', close:'Kapat', dlAll:'Tüm fotoğrafları indir', dlPrep:'Hazırlanıyor', dlFail:'İndirilemedi, tekrar deneyin',
+    'intro.women':'Kadın modellerimiz', 'intro.men':'Erkek modellerimiz', 'intro.insta':'Instagram’daki son paylaşımlarımız', igEmpty:'Henüz gönderi eklenmedi.',
     'about.title':'Hakkımızda',
     'about.body':`<p>Glow Models Management, İstanbul merkezli bir model ajansıdır. Moda, reklam, katalog ve dijital projeler için kadın ve erkek modelleri temsil eder; markalarla doğru yüzleri bir araya getirir.</p>
       <h2>Ne yapıyoruz</h2><ul><li>Moda çekimleri, defileler ve kampanyalar için model temini</li><li>Reklam, katalog ve e-ticaret prodüksiyonları</li><li>Yeni yüzlerin keşfi ve kariyer gelişimi</li></ul>
@@ -33,12 +33,12 @@ const T = {
     email:'E-posta', phone:'Telefon', address:'Adres', whatsapp:'WhatsApp ile yazın', bookers:'Booker’larımız', 'intro.apply':'Model ol', 'intro.scroll':'Keşfet'
   },
   en: {
-    'nav.mainboard':'Mainboard','nav.women':'Women','nav.men':'Men','nav.dev':'Development','nav.stay':'On Stay','nav.about':'About','nav.contact':'Contact',
+    'nav.mainboard':'Mainboard','nav.women':'Women','nav.men':'Men','nav.insta':'Instagram','nav.about':'About','nav.contact':'Contact',
     top:'↑ Back to top', latest:'Latest on Instagram', viewPost:'View post', followBtn:'Follow on Instagram', follow:'Follow us on Instagram', empty:'No models in this category yet.',
     sample:'Images and model details are samples.',
     height:'Height', bust:'Bust', chest:'Chest', waist:'Waist', hips:'Hips', shoes:'Shoes', hair:'Hair', eyes:'Eyes',
-    back:'← All models', prev:'Previous', next:'Next', book:'Book this model', portfolio:'Portfolio', polaroids:'Polaroids', videos:'Videos', dress:'Dress', cup:'Cup', measurements:'Measurements', close:'Close', inTown:'In town now', dlAll:'Download all photos', dlPrep:'Preparing', dlFail:'Download failed, try again',
-    'intro.women':'Our women', 'intro.men':'Our men', 'intro.dev':'Our models in development', 'intro.stay':'Models currently in town and available to book',
+    back:'← All models', prev:'Previous', next:'Next', book:'Book this model', portfolio:'Portfolio', polaroids:'Polaroids', videos:'Videos', dress:'Dress', cup:'Cup', measurements:'Measurements', close:'Close', dlAll:'Download all photos', dlPrep:'Preparing', dlFail:'Download failed, try again',
+    'intro.women':'Our women', 'intro.men':'Our men', 'intro.insta':'Our latest posts on Instagram', igEmpty:'No posts added yet.',
     'about.title':'About',
     'about.body':`<p>Glow Models Management is a model agency based in Istanbul. We represent women and men for fashion, advertising, catalogue and digital work, matching brands with the right faces.</p>
       <h2>What we do</h2><ul><li>Models for editorials, runway and campaigns</li><li>Advertising, catalogue and e-commerce productions</li><li>Scouting and developing new faces</li></ul>
@@ -55,8 +55,8 @@ try { lang = localStorage.getItem('glow-lang') || 'en'; } catch (e) {}
 const t = k => (T[lang] && T[lang][k]) ?? T.en[k] ?? k;
 const val = v => lang === 'en' ? (VAL_EN[v] || v) : v;
 
-const CATS = { women: 'intro.women', men: 'intro.men', 'development': 'intro.dev', 'on-stay': 'intro.stay' };
-const NAV = { women: 'nav.women', men: 'nav.men', 'development': 'nav.dev', 'on-stay': 'nav.stay' };
+const CATS = { women: 'intro.women', men: 'intro.men' };
+const NAV = { women: 'nav.women', men: 'nav.men' };
 const ig = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
 const photo = (m, n) => src(m.photos[n - 1]);
 const pola = (m, n) => src(m.polaroids[n - 1]);
@@ -76,10 +76,10 @@ function card(m) {
 }
 
 function board(cat) {
-  const list = cat === 'on-stay' ? M.filter(m => m.onStay) : cat ? M.filter(m => m.category === cat) : M;
+  const list = cat ? M.filter(m => m.category === cat) : M;
   const title = cat ? t(NAV[cat]) : 'Mainboard';
   const sub = cat ? `<p>${esc(t(CATS[cat]))}</p>` : '';
-  return `<section class="band"><div class="head"><h1${cat && cat !== 'on-stay' ? '' : ' lang="en"'}>${esc(title)}</h1>${sub}
+  return `<section class="band"><div class="head"><h1${cat ? '' : ' lang="en"'}>${esc(title)}</h1>${sub}
     <a class="ig-line" href="${igUrl(S.instagram)}" target="_blank" rel="noopener">${ig}@${esc(S.instagram)}</a></div>
     ${list.length ? `<ul class="board">${list.map(card).join('')}</ul>` : `<p class="empty">${esc(t('empty'))}</p>`}</section>`;
 }
@@ -120,7 +120,6 @@ function modelPage(m) {
     <nav class="crumb"><a href="#${esc(m.category)}">${esc(catLabel)}</a><span>/</span><span lang="en">${esc(m.name)}</span></nav>
     <header class="mhero">
       <h1 lang="en">${esc(m.name)}</h1>
-      ${m.onStay ? `<p class="stay"><i></i>${esc(t('inTown'))}</p>` : ''}
       ${rows.length ? `<dl class="mline">${line}</dl>` : ''}
       <div class="mlinks" role="tablist">${links}</div>
     </header>
@@ -135,18 +134,18 @@ function modelPage(m) {
 
 // Instagram: official embeds (free, no login). Inside a sandboxed preview frame they can't load, so show link tiles instead.
 const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
-function igSection() {
-  const posts = (S.instagramPosts || []).map(u => String(u).match(/instagram\.com\/(?:[^/]+\/)?(p|reel)\/([A-Za-z0-9_-]+)/)).filter(Boolean).slice(0, 6);
-  if (!posts.length) return '';
+function igSection(page) {
+  const posts = (S.instagramPosts || []).map(u => String(u).match(/instagram\.com\/(?:[^/]+\/)?(p|reel)\/([A-Za-z0-9_-]+)/)).filter(Boolean).slice(0, page ? 9 : 6);
+  if (!posts.length && !page) return '';
   const tile = ([, kind, code]) => {
     const url = `https://www.instagram.com/${kind}/${code}/`;
     return framed
       ? `<li><a class="igtile" href="${url}" target="_blank" rel="noopener">${ig}<span>${esc(t('viewPost'))}</span><small>${kind === 'reel' ? 'Reel' : 'Post'}</small></a></li>`
       : `<li><iframe class="igframe" src="${url}embed/" loading="lazy" title="Instagram ${kind}" scrolling="no" allowtransparency="true"></iframe></li>`;
   };
-  return `<section class="band igsec"><div class="head"><h2>${esc(t('latest'))}</h2>
+  return `<section class="band igsec${page ? ' igpage' : ''}"><div class="head">${page ? `<h1 lang="en">Instagram</h1><p>${esc(t('intro.insta'))}</p>` : `<h2>${esc(t('latest'))}</h2>`}
     <a class="ig-line" href="${igUrl(S.instagram)}" target="_blank" rel="noopener">${ig}@${esc(S.instagram)}</a></div>
-    <ul class="igs">${posts.map(tile).join('')}</ul>
+    ${posts.length ? `<ul class="igs">${posts.map(tile).join('')}</ul>` : `<p class="empty">${esc(t('igEmpty'))}</p>`}
     <p style="text-align:center"><a class="btn" href="${igUrl(S.instagram)}" target="_blank" rel="noopener">${esc(t('followBtn'))}</a></p></section>`;
 }
 
@@ -186,6 +185,7 @@ function render() {
   let html, route = h || 'mainboard';
   if (!h) html = board(null) + igSection();
   else if (CATS[h]) html = board(h);
+  else if (h === 'instagram') html = igSection(true);
   else if (h === 'about') html = textPage('about.title', 'about.body');
   else if (h === 'contact') html = contactPage();
   else if (h.startsWith('m-') && M.find(m => m.id === h.slice(2))) { const m = M.find(m => m.id === h.slice(2)); html = modelPage(m); route = m.category; }
