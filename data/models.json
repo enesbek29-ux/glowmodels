@@ -3786,40 +3786,6 @@
     ]
   },
   {
-    "name": "Çağatay",
-    "id": "cagatay",
-    "category": "men",
-    "hidden": false,
-    "height": 186,
-    "chest": 96,
-    "waist": 80,
-    "hips": 97,
-    "dress": "48",
-    "shoes": 44,
-    "hair": "Siyah",
-    "eyes": "Siyah",
-    "instagram": "",
-    "photos": [
-      "/images/models/cagatay/1.jpg",
-      "/images/models/cagatay/2.jpg",
-      "/images/models/cagatay/3.jpg",
-      "/images/models/cagatay/4.jpg",
-      "/images/models/cagatay/5.jpg",
-      "/images/models/cagatay/6.jpg",
-      "/images/models/cagatay/7.jpg",
-      "/images/models/cagatay/8.jpg",
-      "/images/models/cagatay/9.jpg",
-      "/images/models/cagatay/10.jpg"
-    ],
-    "polaroids": [],
-    "videos": [
-      {
-        "file": "/images/models/cagatay/video-1.mp4",
-        "poster": "/images/models/cagatay/video-1.jpg"
-      }
-    ]
-  },
-  {
     "name": "Cagri",
     "id": "cagri",
     "category": "men",
