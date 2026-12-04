@@ -286,7 +286,7 @@
     "name": "Yana Z",
     "id": "yana-z",
     "category": "women",
-    "hidden": false,
+    "hidden": true,
     "height": 176,
     "bust": 83,
     "waist": 58,
