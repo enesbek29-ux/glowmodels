@@ -5,7 +5,7 @@
   "email": "lettheglowagency@gmail.com",
   "phone": "+90 532 667 56 89",
   "whatsapp": "905326675689",
-  "address": "Dumlupınar, Barış Sk., 34720 Kadıköy/İstanbul A-7",
+  "address": "Kadıköy/İstanbul",
   "bookers": [
     {
       "section": "For booking",
@@ -22,6 +22,14 @@
       "phone": "+90 532 667 56 89",
       "whatsapp": "905326675689",
       "email": "lettheglowagency@gmail.com"
+    },
+    {
+      "section": "Talent Scouting",
+      "name": "Alena",
+      "title": "Scouting Manager",
+      "phone": "",
+      "whatsapp": "",
+      "email": "helloglowmodel@gmail.com"
     }
   ],
   "instagramPosts": [
