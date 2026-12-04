@@ -8566,29 +8566,6 @@
     "videos": []
   },
   {
-    "name": "Muhammet",
-    "id": "muhammet",
-    "category": "men",
-    "hidden": false,
-    "hair": "",
-    "eyes": "",
-    "instagram": "",
-    "photos": [
-      "/images/models/muhammet/1.jpg"
-    ],
-    "polaroids": [],
-    "videos": [
-      {
-        "file": "/images/models/muhammet/video-1.mp4",
-        "poster": "/images/models/muhammet/video-1.jpg"
-      },
-      {
-        "file": "/images/models/muhammet/video-2.mp4",
-        "poster": "/images/models/muhammet/video-2.jpg"
-      }
-    ]
-  },
-  {
     "name": "Murat",
     "id": "murat",
     "category": "men",
