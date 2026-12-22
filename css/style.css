@@ -137,6 +137,7 @@ footer{border-top:1px solid var(--line);padding:40px max(4vw,16px);display:flex;
 footer .f-brand{display:flex;align-items:center;gap:12px}
 footer img{width:110px;height:auto}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+footer .f-credit{display:block;width:max-content;font-size:11px;padding:4px 0}
 footer a:hover{color:var(--ink)}
 .totop{min-height:44px}
 
